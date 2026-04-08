@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apprendre les Chatbots | Guide Développeur</title>
+    <style>
+        :root {
+            --primary: #10b981; /* Vert Émeraude */
+            --secondary: #3b82f6; /* Bleu Moderne */
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #334155;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #111827, #064e3b);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        h2 { color: var(--primary); border-left: 5px solid var(--primary); padding-left: 15px; margin-top: 40px; }
+        
+        .card {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid var(--gray);
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        code {
+            background: #000;
+            color: #fbbf24;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .demo-chat {
+            border: 2px solid var(--primary);
+            border-radius: 15px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .chat-header { background: var(--primary); padding: 10px; text-align: center; font-weight: bold; }
+        .chat-body { flex: 1; padding: 15px; font-size: 0.9rem; overflow-y: auto; }
+        .msg { margin-bottom: 10px; padding: 8px 12px; border-radius: 10px; max-width: 80%; }
+        .bot { background: var(--gray); align-self: flex-start; }
+        .user { background: var(--secondary); align-self: flex-end; margin-left: auto; }
+
+        footer { text-align: center; padding: 40px; color: #64748b; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Tout savoir sur les Chatbots</h1>
+    <p>Le guide ultime pour les développeurs web débutants</p>
+</header>
+
+<div class="container">
+
+    <section>
+        <h2>1. Qu'est-ce qu'un Chatbot ?</h2>
+        <div class="card">
+            <p>Un <strong>Chatbot</strong> (ou agent conversationnel) est un programme informatique capable de simuler une conversation avec un utilisateur humain.</p>
+            <p>Pour un développeur web, c'est une interface où l'utilisateur envoie du texte (Input) et reçoit une réponse générée par une logique ou une Intelligence Artificielle (Output).</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>2. Pourquoi est-ce important ?</h2>
+        <div class="card">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div><strong>Disponibilité 24/7 :</strong> Contrairement à un humain, le bot ne dort jamais. Il répond aux clients à 3h du matin.</div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div><strong>Rapidité :</strong> Réponse instantanée. Pas de file d'attente au téléphone.</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div><strong>Économie :</strong> Il peut gérer des milliers de conversations en même temps, ce qui réduit les coûts de support pour une entreprise.</div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>3. Dans quel type de projet l'utiliser ?</h2>
+        <p>Le chatbot n'est pas nécessaire partout. Voici les meilleurs cas :</p>
+        <div class="grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="card">
+                <h3>✅ E-Commerce</h3>
+                <p>Pour suivre un colis, demander un remboursement ou vérifier un stock.</p>
+            </div>
+            <div class="card">
+                <h3>✅ Support Technique</h3>
+                <p>Pour réinitialiser un mot de passe ou dépanner une box internet.</p>
+            </div>
+            <div class="card">
+                <h3>✅ Prise de RDV</h3>
+                <p>Idéal pour les médecins, coiffeurs ou restaurants.</p>
+            </div>
+            <div class="card">
+                <h3>✅ Éducation</h3>
+                <p>Un tuteur qui aide les élèves à réviser un cours précis.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>4. Comment utiliser et créer un chatbot ?</h2>
+        <div class="card">
+            <p>Pour créer un chatbot dans un projet Web, on suit généralement ce schéma :</p>
+            <ol>
+                <li><strong>L'Interface (Frontend) :</strong> Créée en HTML/CSS/JS pour afficher les bulles de texte.</li>
+                <li><strong>Le Serveur (Backend) :</strong> En Python (Flask/FastAPI) ou Node.js pour recevoir les messages.</li>
+                <li><strong>Le Cerveau (IA) :</strong> On connecte le serveur à une API comme OpenAI ou une IA locale comme <strong>Ollama</strong>.</li>
+            </ol>
+            <p>Voici à quoi ressemble le trajet d'un message :</p>
+            
+        </div>
+    </section>
+
+    <section>
+        <h2>5. Démonstration Interactive</h2>
+        <div class="demo-chat">
+            <div class="chat-header">Assistant CORE-AI</div>
+            <div class="chat-body" id="chat">
+                <div class="msg bot">Bonjour ! Je suis un chatbot. Comment puis-je vous aider ?</div>
+                <div class="msg user">Je veux comprendre le fonctionnement.</div>
+                <div class="msg bot">C'est simple : vous envoyez une requête, je l'analyse, et je génère une réponse !</div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 10px; font-size: 0.8rem; color: #94a3b8;">
+            (Ceci est une simulation visuelle en HTML/CSS)
+        </p>
+    </section>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 - Guide Pédagogique pour Développeurs Web</p>
+</footer>
+
+</body>
+</html>
